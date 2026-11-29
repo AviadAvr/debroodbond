@@ -130,4 +130,4 @@ No credentials belong in this repo. Keep them in the shared password manager.
 - Re-create the secrets.
 - Reconnect Cloudflare Pages and Tina Cloud to the new repo.
 
-While the repo is under a personal account, commits use the repo-local identity `AviadAvr <aviad.avr67@gmail.com>` (`git config --local user.*`). After the move to the bakery's org, switch it to a bakery identity.
+While the repo is under a personal account, commits use the repo-local identity `AviadAvr <124437932+AviadAvr@users.noreply.github.com>` (GitHub noreply address, `git config --local user.*`). After the move to the bakery's org, switch it to a bakery identity.
