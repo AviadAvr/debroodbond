@@ -2,16 +2,22 @@ import Layout from "../../../components/Layout";
 import Text from "../../../components/Text";
 import PlanCards from "../../../components/PlanCards";
 import { ui } from "../../../lib/ui";
-import { baseProps, getPages, getPlans, langPaths } from "../../../lib/content";
+import { baseProps, getPage, getPlans, langPaths } from "../../../lib/content";
+import { byOrder, tf, tinaField, useDoc, useList } from "../../../lib/live";
 
-export default function Subscribe({ lang, settings, page, plans }) {
+export default function Subscribe(props) {
+  const { lang } = props;
   const t = ui[lang];
+  const settings = useDoc(props.settings, "settings");
+  const page = useDoc(props.page, "subscribePage");
+  const plans = useList(props.plans, "plans", byOrder);
+
   return (
     <Layout lang={lang} settings={settings} title={t.nav.subscribe}>
       <section className="page-head">
         <div className="container narrow">
           <h1>{t.plans}</h1>
-          <Text className="lead">{page.intro?.[lang]}</Text>
+          <Text className="lead" tina={tf(page.intro, lang)}>{page.intro?.[lang]}</Text>
         </div>
       </section>
 
@@ -24,15 +30,21 @@ export default function Subscribe({ lang, settings, page, plans }) {
         <div className="container two-col">
           <div>
             <h2>{t.pickup}</h2>
-            <Text>{page.pickup?.[lang]}</Text>
+            <Text tina={tf(page.pickup, lang)}>{page.pickup?.[lang]}</Text>
           </div>
           <div className="card" id="manage">
             <h2>{t.manage}</h2>
-            <Text>{page.manage?.[lang]}</Text>
+            <Text tina={tf(page.manage, lang)}>{page.manage?.[lang]}</Text>
             {settings.stripePortalUrl ? (
-              <a className="btn" href={`${settings.stripePortalUrl}?locale=${lang}`} target="_blank">{t.manageCta}</a>
+              <a
+                className="btn"
+                href={`${settings.stripePortalUrl}?locale=${lang}`}
+                data-tina-field={tinaField(settings, "stripePortalUrl")}
+              >
+                {t.manageCta}
+              </a>
             ) : (
-              <p className="notice notice-warn">
+              <p className="notice notice-warn" data-tina-field={tinaField(settings, "stripePortalUrl")}>
                 {t.manageSoon} <a href={`mailto:${settings.email}`}>{settings.email}</a>
               </p>
             )}
@@ -44,9 +56,9 @@ export default function Subscribe({ lang, settings, page, plans }) {
         <section className="section container narrow">
           <h2>{t.faq}</h2>
           {page.faq.map((f, i) => (
-            <details key={i} className="faq">
-              <summary>{f.q?.[lang]}</summary>
-              <Text>{f.a?.[lang]}</Text>
+            <details key={i} className="faq" data-tina-field={tinaField(f)}>
+              <summary data-tina-field={tf(f.q, lang)}>{f.q?.[lang]}</summary>
+              <Text tina={tf(f.a, lang)}>{f.a?.[lang]}</Text>
             </details>
           ))}
         </section>
@@ -57,5 +69,5 @@ export default function Subscribe({ lang, settings, page, plans }) {
 
 export const getStaticPaths = langPaths;
 export const getStaticProps = ({ params }) => ({
-  props: { ...baseProps(params.lang), page: getPages().subscribe, plans: getPlans() },
+  props: { ...baseProps(params.lang), page: getPage("subscribe"), plans: getPlans() },
 });

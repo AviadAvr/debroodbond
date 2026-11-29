@@ -1,0 +1,46 @@
+{
+  "intro": {
+    "nl": "Kies hoeveel broden je per maand wilt. Je betaalt maandelijks en kunt op elk moment wijzigen of opzeggen.",
+    "en": "Choose how many loaves you want per month. You pay monthly and can change or cancel at any time."
+  },
+  "pickup": {
+    "nl": "Brood ophalen kan op bakdagen (woensdag en zaterdag) bij de bakkerij of een van onze afhaalpunten.",
+    "en": "Bread can be picked up on bake days (Wednesday and Saturday) at the bakery or one of our pick-up points."
+  },
+  "manage": {
+    "nl": "Al lid? Log in met je e-mailadres om je abonnement te wijzigen, je betaalgegevens aan te passen of op te zeggen. Je ontvangt een inlogcode per e-mail.",
+    "en": "Already a member? Log in with your email address to change your plan, update payment details or cancel. You'll receive a login code by email."
+  },
+  "faq": [
+    {
+      "q": {
+        "nl": "Kan ik mijn abonnement wijzigen?",
+        "en": "Can I change my subscription?"
+      },
+      "a": {
+        "nl": "Ja, je kunt op elk moment overstappen naar een ander abonnement via 'Abonnement beheren'. De wijziging wordt naar rato verrekend.",
+        "en": "Yes, you can switch plans at any time via 'Manage subscription'. The change is prorated."
+      }
+    },
+    {
+      "q": {
+        "nl": "Hoe zeg ik op?",
+        "en": "How do I cancel?"
+      },
+      "a": {
+        "nl": "Via 'Abonnement beheren'. Je abonnement loopt door tot het einde van de betaalde maand.",
+        "en": "Via 'Manage subscription'. Your subscription runs until the end of the paid month."
+      }
+    },
+    {
+      "q": {
+        "nl": "Hoe kan ik betalen?",
+        "en": "How can I pay?"
+      },
+      "a": {
+        "nl": "Met iDEAL, SEPA-incasso of creditcard. Betalingen worden veilig verwerkt door Stripe.",
+        "en": "With iDEAL, SEPA direct debit or credit card. Payments are processed securely by Stripe."
+      }
+    }
+  ]
+}

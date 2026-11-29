@@ -111,7 +111,7 @@ to GitHub and the site redeploys in a minute or two.
 | Task | How |
 |------|-----|
 | Add an event (calendar and "Coming up") | Events → Create new. One entry feeds the calendar, the list and the popup. Past events leave "Coming up" automatically. |
-| Edit page texts (Dutch and English) | Page texts |
+| Edit page texts (Dutch and English) | *Page: Home / About us / Events / Subscribe / Contact / Privacy*. Or open the page in the editor and click the text. |
 | Members, "where to buy" places | Members, Where to buy |
 | Address, email, Instagram, map | Site settings (the address also places the Google Maps pin) |
 | Change a plan's text | Subscription plans |
@@ -123,11 +123,11 @@ is possible (ask the developer).
 ## 6. Placeholders still to replace
 
 - Bakery name details, address (`Van der Werfstraat 25...`), email, phone, Instagram: *Site settings*.
-- All page text in *Page texts* (the current text is sample text).
+- All page text in the *Page: ...* collections (the current text is sample text).
 - Members (names, photos), events, "where to buy" entries: sample content.
 - Plan prices shown in the CMS (`€ 27,50 / 52,50 / 75`) so they match Stripe (`€50 / 80 / 100` in test mode).
 - Logo and favicon: `public/logo.svg`, `public/favicon.svg` are placeholders.
-- **Privacy statement** (`content/pages/site.json` → `privacy`): a draft. Have it reviewed (AVG/GDPR), and add terms for subscriptions (Stripe needs a terms/privacy URL).
+- **Privacy statement** (`content/pages/privacy.json`): a draft. Have it reviewed (AVG/GDPR), and add terms for subscriptions (Stripe needs a terms/privacy URL).
 - Dutch translations: check them with a native speaker.
 
 ## 7. Later / optional

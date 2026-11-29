@@ -1,0 +1,6 @@
+{
+  "body": {
+    "nl": "[PLACEHOLDER – laat dit controleren]\n\nDe Broodbond verwerkt alleen de gegevens die nodig zijn om je abonnement uit te voeren en je berichten te beantwoorden: naam, e-mailadres en betaalgegevens.\n\nBetalingen worden verwerkt door Stripe. Contactformulieren worden verstuurd via Web3Forms. We gebruiken zelf geen tracking-cookies; de kaart op de contactpagina is van Google Maps, dat cookies kan plaatsen.\n\nJe kunt altijd vragen om inzage in of verwijdering van je gegevens via info@debroodbond.nl.",
+    "en": "[PLACEHOLDER – have this reviewed]\n\nDe Broodbond only processes the data needed to run your subscription and answer your messages: name, email address and payment details.\n\nPayments are processed by Stripe. Contact forms are sent via Web3Forms. We don't use tracking cookies ourselves; the map on the contact page is provided by Google Maps, which may set cookies.\n\nYou can always request access to or deletion of your data via info@debroodbond.nl."
+  }
+}

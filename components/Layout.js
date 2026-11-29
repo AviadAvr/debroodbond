@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { ui } from "../lib/ui";
+import { tinaField } from "../lib/live";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const NAV = ["home", "about", "events", "subscribe", "contact"];
@@ -52,16 +53,16 @@ export default function Layout({ lang, settings, title, description, children })
       <footer className="site-footer">
         <div className="container footer-inner">
           <div>
-            <strong>{settings.siteName}</strong>
+            <strong data-tina-field={tinaField(settings, "siteName")}>{settings.siteName}</strong>
             <br />
-            {settings.address}
+            <span data-tina-field={tinaField(settings, "address")}>{settings.address}</span>
           </div>
           <div>
-            <a href={`mailto:${settings.email}`}>{settings.email}</a>
+            <a href={`mailto:${settings.email}`} data-tina-field={tinaField(settings, "email")}>{settings.email}</a>
             {settings.instagram && (
               <>
                 <br />
-                <a href={settings.instagram} target="_blank" rel="noreferrer">Instagram</a>
+                <a href={settings.instagram} target="_blank" rel="noreferrer" data-tina-field={tinaField(settings, "instagram")}>Instagram</a>
               </>
             )}
           </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Layout from "../../../components/Layout";
 import { ui } from "../../../lib/ui";
 import { baseProps, getPlans, langPaths } from "../../../lib/content";
+import { byOrder, useDoc, useList } from "../../../lib/live";
 
 const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
 
@@ -24,8 +25,11 @@ const appearance = {
 };
 
 // Embedded Stripe payment form for one plan: /<lang>/subscribe/checkout/?plan=<slug>
-export default function Checkout({ lang, settings, plans }) {
+export default function Checkout(props) {
+  const { lang } = props;
   const t = ui[lang];
+  const settings = useDoc(props.settings, "settings");
+  const plans = useList(props.plans, "plans", byOrder);
   const [plan, setPlan] = useState(null);
   const [error, setError] = useState("");
   const mounted = useRef(false);

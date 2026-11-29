@@ -1,7 +1,8 @@
 import Layout from "../../components/Layout";
 import Text from "../../components/Text";
 import { ui } from "../../lib/ui";
-import { baseProps, getMembers, getPages, langPaths } from "../../lib/content";
+import { baseProps, getMembers, getPage, langPaths } from "../../lib/content";
+import { byOrder, tf, tinaField, useDoc, useList } from "../../lib/live";
 
 const initials = (name) =>
   name
@@ -13,14 +14,19 @@ const initials = (name) =>
     .join("")
     .toUpperCase();
 
-export default function About({ lang, settings, about, members }) {
+export default function About(props) {
+  const { lang } = props;
   const t = ui[lang];
+  const settings = useDoc(props.settings, "settings");
+  const about = useDoc(props.about, "aboutPage");
+  const members = useList(props.members, "members", byOrder);
+
   return (
     <Layout lang={lang} settings={settings} title={t.nav.about}>
       <section className="page-head">
         <div className="container narrow">
           <h1>{t.nav.about}</h1>
-          <Text className="lead">{about.intro?.[lang]}</Text>
+          <Text className="lead" tina={tf(about.intro, lang)}>{about.intro?.[lang]}</Text>
         </div>
       </section>
 
@@ -28,11 +34,11 @@ export default function About({ lang, settings, about, members }) {
         <div className="two-col">
           <div className="card">
             <h2>{t.vision}</h2>
-            <Text>{about.vision?.[lang]}</Text>
+            <Text tina={tf(about.vision, lang)}>{about.vision?.[lang]}</Text>
           </div>
           <div className="card">
             <h2>{t.mission}</h2>
-            <Text>{about.mission?.[lang]}</Text>
+            <Text tina={tf(about.mission, lang)}>{about.mission?.[lang]}</Text>
           </div>
         </div>
       </section>
@@ -42,15 +48,17 @@ export default function About({ lang, settings, about, members }) {
           <h2>{t.members}</h2>
           <div className="members">
             {members.map((m) => (
-              <article key={m.slug} className="member">
+              <article key={m.slug} className="member" data-tina-field={tinaField(m)}>
                 {m.photo ? (
-                  <img src={m.photo} alt={m.name} className="member-photo" />
+                  <img src={m.photo} alt={m.name} className="member-photo" data-tina-field={tinaField(m, "photo")} />
                 ) : (
-                  <div className="member-photo member-initials" aria-hidden="true">{initials(m.name)}</div>
+                  <div className="member-photo member-initials" aria-hidden="true" data-tina-field={tinaField(m, "photo")}>
+                    {initials(m.name)}
+                  </div>
                 )}
-                <h3>{m.name}</h3>
-                <div className="muted">{m.role?.[lang]}</div>
-                <p>{m.bio?.[lang]}</p>
+                <h3 data-tina-field={tinaField(m, "name")}>{m.name}</h3>
+                <div className="muted" data-tina-field={tf(m.role, lang)}>{m.role?.[lang]}</div>
+                <p data-tina-field={tf(m.bio, lang)}>{m.bio?.[lang]}</p>
               </article>
             ))}
           </div>
@@ -62,5 +70,5 @@ export default function About({ lang, settings, about, members }) {
 
 export const getStaticPaths = langPaths;
 export const getStaticProps = ({ params }) => ({
-  props: { ...baseProps(params.lang), about: getPages().about, members: getMembers() },
+  props: { ...baseProps(params.lang), about: getPage("about"), members: getMembers() },
 });

@@ -19,7 +19,30 @@ const bi = (name: string, label: string, opts: Record<string, unknown> = {}) => 
 const biLong = (name: string, label: string) =>
   bi(name, label, { ui: { component: "textarea" } });
 
-const single = { allowedActions: { create: false, delete: false } };
+// `router` tells the editor which page to show next to the form (visual editing).
+// Editors land on the English page; the language dropdown switches to Dutch.
+const single = (router: string) => ({
+  router: () => router,
+  allowedActions: { create: false, delete: false },
+});
+const listing = (router: string) => ({ router: () => router });
+
+// Each page's text is one file in content/pages/ and one collection here.
+const pageCollection = (
+  name: string,
+  label: string,
+  file: string,
+  router: string,
+  fields: any[]
+) => ({
+  name,
+  label,
+  path: "content/pages",
+  match: { include: file },
+  format: "json" as const,
+  ui: single(router),
+  fields,
+});
 
 export default defineConfig({
   branch,
@@ -36,7 +59,7 @@ export default defineConfig({
         label: "Site settings",
         path: "content/settings",
         format: "json",
-        ui: single,
+        ui: single("/en/contact/"),
         fields: [
           { type: "string", name: "siteName", label: "Site name" },
           { type: "string", name: "email", label: "Public email address" },
@@ -54,89 +77,60 @@ export default defineConfig({
           },
         ],
       },
-      {
-        name: "pages",
-        label: "Page texts",
-        path: "content/pages",
-        format: "json",
-        ui: single,
-        fields: [
-          {
-            type: "object",
-            name: "home",
-            label: "Home",
-            fields: [
-              bi("heroTitle", "Hero title"),
-              biLong("heroText", "Hero text"),
-              bi("introTitle", "Intro title"),
-              biLong("intro", "Intro text"),
-              {
-                type: "object",
-                name: "steps",
-                label: "How it works (steps)",
-                list: true,
-                ui: { itemProps: (i: any) => ({ label: i?.title?.en || "Step" }) },
-                fields: [bi("title", "Title"), biLong("text", "Text")],
-              },
-            ],
-          },
-          {
-            type: "object",
-            name: "about",
-            label: "About us",
-            fields: [
-              biLong("intro", "Intro"),
-              biLong("vision", "Vision"),
-              biLong("mission", "Mission"),
-            ],
-          },
-          {
-            type: "object",
-            name: "events",
-            label: "Events",
-            fields: [biLong("intro", "Intro"), biLong("whereToBuyIntro", "Where to buy – intro")],
-          },
-          {
-            type: "object",
-            name: "subscribe",
-            label: "Subscribe",
-            fields: [
-              biLong("intro", "Intro"),
-              biLong("pickup", "Pick-up / delivery info"),
-              biLong("manage", "Manage your subscription – text"),
-              {
-                type: "object",
-                name: "faq",
-                label: "FAQ",
-                list: true,
-                ui: { itemProps: (i: any) => ({ label: i?.q?.en || "Question" }) },
-                fields: [bi("q", "Question"), biLong("a", "Answer")],
-              },
-            ],
-          },
-          {
-            type: "object",
-            name: "contact",
-            label: "Contact",
-            fields: [biLong("intro", "Intro")],
-          },
-          {
-            type: "object",
-            name: "privacy",
-            label: "Privacy statement",
-            fields: [biLong("body", "Body (blank line = new paragraph)")],
-          },
-        ],
-      },
+
+      pageCollection("homePage", "Page: Home", "home", "/en/", [
+        bi("heroTitle", "Hero title"),
+        biLong("heroText", "Hero text"),
+        bi("introTitle", "Intro title"),
+        biLong("intro", "Intro text"),
+        {
+          type: "object",
+          name: "steps",
+          label: "How it works (steps)",
+          list: true,
+          ui: { itemProps: (i: any) => ({ label: i?.title?.en || "Step" }) },
+          fields: [bi("title", "Title"), biLong("text", "Text")],
+        },
+      ]),
+      pageCollection("aboutPage", "Page: About us", "about", "/en/about/", [
+        biLong("intro", "Intro"),
+        biLong("vision", "Vision"),
+        biLong("mission", "Mission"),
+      ]),
+      pageCollection("eventsPage", "Page: Events", "events", "/en/events/", [
+        biLong("intro", "Intro"),
+        biLong("whereToBuyIntro", "Where to buy – intro"),
+      ]),
+      pageCollection("subscribePage", "Page: Subscribe", "subscribe", "/en/subscribe/", [
+        biLong("intro", "Intro"),
+        biLong("pickup", "Pick-up / delivery info"),
+        biLong("manage", "Manage your subscription – text"),
+        {
+          type: "object",
+          name: "faq",
+          label: "FAQ",
+          list: true,
+          ui: { itemProps: (i: any) => ({ label: i?.q?.en || "Question" }) },
+          fields: [bi("q", "Question"), biLong("a", "Answer")],
+        },
+      ]),
+      pageCollection("contactPage", "Page: Contact", "contact", "/en/contact/", [
+        biLong("intro", "Intro"),
+      ]),
+      pageCollection("privacyPage", "Page: Privacy statement", "privacy", "/en/privacy/", [
+        biLong("body", "Body (blank line = new paragraph)"),
+      ]),
+
       {
         name: "plans",
         label: "Subscription plans",
         path: "content/plans",
         format: "json",
+        ui: listing("/en/subscribe/"),
         fields: [
           { type: "number", name: "order", label: "Sort order" },
           { type: "number", name: "loaves", label: "Loaves per month" },
-          { type: "string", name: "price", label: "Price shown (e.g. € 30 / month)" },
+          { type: "string", name: "price", label: "Price shown (e.g. € 30)" },
           bi("title", "Title"),
           biLong("description", "Description"),
           { type: "boolean", name: "featured", label: "Highlight this plan" },
@@ -147,6 +141,7 @@ export default defineConfig({
         label: "Members",
         path: "content/members",
         format: "json",
+        ui: listing("/en/about/"),
         fields: [
           { type: "number", name: "order", label: "Sort order" },
           { type: "string", name: "name", label: "Name", isTitle: true, required: true },
@@ -160,6 +155,7 @@ export default defineConfig({
         label: "Events",
         path: "content/events",
         format: "json",
+        ui: listing("/en/events/"),
         fields: [
           bi("title", "Title"),
           {
@@ -181,6 +177,7 @@ export default defineConfig({
         label: "Where to buy",
         path: "content/outlets",
         format: "json",
+        ui: listing("/en/events/"),
         fields: [
           { type: "number", name: "order", label: "Sort order" },
           { type: "string", name: "name", label: "Name", isTitle: true, required: true },

@@ -73,13 +73,26 @@ Visitor ──► Static site on Cloudflare Pages (/nl, /en)
 | Collection | Files | Notes |
 | --- | --- | --- |
 | Site settings | `content/settings/settings.json` | Name, email, address, map coordinates, Stripe portal link |
-| Page texts | `content/pages/site.json` | All page text, each field in both `nl` and `en` |
+| Page texts | `content/pages/*.json` | One file per page (`home`, `about`, `events`, `subscribe`, `contact`, `privacy`), each field in both `nl` and `en` |
 | Subscription plans | `content/plans/*.json` | Loaves, displayed price, text. The file name (slug) maps to a Stripe Price in the Pages Function. |
 | Members | `content/members/*.json` | Name, role, bio, photo |
 | Events | `content/events/*.json` | Title, type, start/end, location, description |
 | Where to buy | `content/outlets/*.json` | Shops and markets that sell the bread |
 
 Fixed interface text (buttons, form labels) is in `lib/ui.js`.
+
+### Visual editing
+
+`/admin` shows the real page next to the edit form (click any dashed text to edit it, changes show live).
+This needs three things, already in place:
+
+1. `ui.router` on each collection in `tina/config.ts`: which page opens next to the form (always the English page; use the language dropdown for Dutch).
+2. Pages load content with `useTina` via `lib/live.js` (`useDoc`, `useList`); `lib/content.js` builds the matching `{ query, variables, data }` from the JSON files.
+3. `data-tina-field` markers on the text (`tinaField(...)` / `tf(obj, lang)`). **When adding a new editable element, add the marker too**, otherwise it only appears in the sidebar form.
+
+Gotchas:
+- `npm run build` writes the production editor into `public/admin/` and breaks a running `npm run dev` ("Failed loading TinaCMS assets"). Restart `npm run dev` after a build.
+- After changing the schema in `tina/config.ts`, restart `npm run dev`.
 
 ## Stripe (embedded checkout)
 

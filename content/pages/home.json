@@ -1,0 +1,50 @@
+{
+  "heroTitle": {
+    "nl": "Brood van en voor de buurt",
+    "en": "Bread from and for the neighbourhood"
+  },
+  "heroText": {
+    "nl": "De Broodbond is een gemeenschapsbakkerij. Leden betalen een vast bedrag per maand en krijgen daarvoor vers, ambachtelijk zuurdesembrood van lokaal graan.",
+    "en": "De Broodbond is a community supported bakery. Members pay a fixed monthly amount and receive fresh, handmade sourdough bread from local grain."
+  },
+  "introTitle": {
+    "nl": "Wat is een broodbond?",
+    "en": "What is a bread community?"
+  },
+  "intro": {
+    "nl": "Net als bij een zelfoogsttuin (CSA) delen bakker en leden de verantwoordelijkheid. Jij weet waar je brood vandaan komt, wij weten voor wie we bakken. Zo verspillen we niets en krijgt de boer een eerlijke prijs.",
+    "en": "Just like a community supported farm (CSA), bakers and members share responsibility. You know where your bread comes from, we know who we bake for. Nothing is wasted and farmers get a fair price."
+  },
+  "steps": [
+    {
+      "title": {
+        "nl": "Kies je abonnement",
+        "en": "Choose your plan"
+      },
+      "text": {
+        "nl": "5, 10 of 15 broden per maand.",
+        "en": "5, 10 or 15 loaves per month."
+      }
+    },
+    {
+      "title": {
+        "nl": "Betaal maandelijks",
+        "en": "Pay monthly"
+      },
+      "text": {
+        "nl": "Veilig via iDEAL of automatische incasso.",
+        "en": "Securely via iDEAL or direct debit."
+      }
+    },
+    {
+      "title": {
+        "nl": "Haal je brood op",
+        "en": "Pick up your bread"
+      },
+      "text": {
+        "nl": "Op bakdag bij de bakkerij of een afhaalpunt.",
+        "en": "On bake day at the bakery or a pick-up point."
+      }
+    }
+  ]
+}

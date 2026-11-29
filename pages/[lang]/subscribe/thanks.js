@@ -3,12 +3,15 @@ import Link from "next/link";
 import Layout from "../../../components/Layout";
 import { ui } from "../../../lib/ui";
 import { baseProps, langPaths } from "../../../lib/content";
+import { useDoc } from "../../../lib/live";
 
 // Stripe returns here after checkout (return_url, with ?session_id=...).
 // Redirect-based methods such as iDEAL also return here when the payment
 // failed or was cancelled, so check the session before saying thank you.
-export default function Thanks({ lang, settings }) {
+export default function Thanks(props) {
+  const { lang } = props;
   const t = ui[lang];
+  const settings = useDoc(props.settings, "settings");
   const [state, setState] = useState("loading"); // loading | success | processing | failed | unknown
 
   useEffect(() => {

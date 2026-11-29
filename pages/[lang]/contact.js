@@ -3,16 +3,21 @@ import Text from "../../components/Text";
 import ContactForm from "../../components/ContactForm";
 import Map from "../../components/Map";
 import { ui } from "../../lib/ui";
-import { baseProps, getPages, langPaths } from "../../lib/content";
+import { baseProps, getPage, langPaths } from "../../lib/content";
+import { tf, tinaField, useDoc } from "../../lib/live";
 
-export default function Contact({ lang, settings, page }) {
+export default function Contact(props) {
+  const { lang } = props;
   const t = ui[lang];
+  const settings = useDoc(props.settings, "settings");
+  const page = useDoc(props.page, "contactPage");
+
   return (
     <Layout lang={lang} settings={settings} title={t.nav.contact}>
       <section className="page-head">
         <div className="container narrow">
           <h1>{t.contactTitle}</h1>
-          <Text className="lead">{page.intro?.[lang]}</Text>
+          <Text className="lead" tina={tf(page.intro, lang)}>{page.intro?.[lang]}</Text>
         </div>
       </section>
 
@@ -21,13 +26,15 @@ export default function Contact({ lang, settings, page }) {
         <div>
           <h2>{t.findUs}</h2>
           <p>
-            {settings.address}
+            <span data-tina-field={tinaField(settings, "address")}>{settings.address}</span>
             <br />
-            <a href={`mailto:${settings.email}`}>{settings.email}</a>
+            <a href={`mailto:${settings.email}`} data-tina-field={tinaField(settings, "email")}>{settings.email}</a>
             {settings.phone && (
               <>
                 <br />
-                <a href={`tel:${settings.phone.replace(/\s/g, "")}`}>{settings.phone}</a>
+                <a href={`tel:${settings.phone.replace(/\s/g, "")}`} data-tina-field={tinaField(settings, "phone")}>
+                  {settings.phone}
+                </a>
               </>
             )}
           </p>
@@ -47,5 +54,5 @@ export default function Contact({ lang, settings, page }) {
 
 export const getStaticPaths = langPaths;
 export const getStaticProps = ({ params }) => ({
-  props: { ...baseProps(params.lang), page: getPages().contact },
+  props: { ...baseProps(params.lang), page: getPage("contact") },
 });
