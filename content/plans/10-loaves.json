@@ -1,0 +1,14 @@
+{
+  "order": 2,
+  "loaves": 10,
+  "price": "€ 80",
+  "title": {
+    "nl": "Brood Pro+",
+    "en": "Bread Pro+"
+  },
+  "description": {
+    "nl": "10 broden per maand. Ongeveer twee broden per week.",
+    "en": "10 loaves per month. About two loaves a week."
+  },
+  "featured": true
+}

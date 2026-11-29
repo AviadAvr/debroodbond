@@ -1,0 +1,28 @@
+{
+  "name": "debroodbond",
+  "version": "0.1.0",
+  "private": true,
+  "description": "De Broodbond - community supported bakery website (Next.js + TinaCMS + Stripe).",
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "scripts": {
+    "dev": "tinacms dev -c \"next dev\"",
+    "dev:site": "next dev",
+    "clean": "node -e \"require('fs').rmSync('out',{recursive:true,force:true});require('fs').rmSync('.next',{recursive:true,force:true})\"",
+    "build": "node scripts/build.mjs",
+    "preview": "npx --yes serve out -l 4000",
+    "dev:stripe": "npm run build && wrangler pages dev"
+  },
+  "dependencies": {
+    "next": "^16.3.5",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "stripe": "^23.2.0",
+    "tinacms": "^3.14.0"
+  },
+  "devDependencies": {
+    "@tinacms/cli": "^3.0.0",
+    "wrangler": "^4.169.1"
+  }
+}

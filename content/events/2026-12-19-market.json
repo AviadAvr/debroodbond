@@ -1,0 +1,16 @@
+{
+  "title": {
+    "nl": "Kerstmarkt",
+    "en": "Christmas market"
+  },
+  "type": "market",
+  "start": "2026-12-19T10:00:00.000Z",
+  "end": "2026-12-19T16:00:00.000Z",
+  "location": "Hooglandse Kerk",
+  "address": "Nieuwstraat, Leiden",
+  "description": {
+    "nl": "Kerststol, krentenbrood en meer.",
+    "en": "Christmas stollen, currant bread and more."
+  },
+  "link": ""
+}

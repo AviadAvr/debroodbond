@@ -1,0 +1,14 @@
+{
+  "order": 1,
+  "loaves": 5,
+  "price": "€ 50",
+  "title": {
+    "nl": "Brood Basis",
+    "en": "Bread Basic"
+  },
+  "description": {
+    "nl": "5 broden per maand. Ideaal voor een- of tweepersoonshuishoudens.",
+    "en": "5 loaves per month. Ideal for one- or two-person households."
+  },
+  "featured": false
+}

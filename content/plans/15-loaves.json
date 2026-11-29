@@ -1,0 +1,14 @@
+{
+  "order": 3,
+  "loaves": 15,
+  "price": "€ 100",
+  "title": {
+    "nl": "Brood Platinum",
+    "en": "Bread Platinum"
+  },
+  "description": {
+    "nl": "15 broden per maand. Voor grote gezinnen of om te delen met de buren.",
+    "en": "15 loaves per month. For large families or sharing with the neighbours."
+  },
+  "featured": false
+}

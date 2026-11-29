@@ -1,0 +1,10 @@
+{
+  "order": 2,
+  "name": "Voorbeeld Natuurwinkel (placeholder)",
+  "address": "Winkelstraat 10, Leiden",
+  "when": {
+    "nl": "Vanaf donderdag, zolang de voorraad strekt",
+    "en": "From Thursday, while stocks last"
+  },
+  "url": ""
+}

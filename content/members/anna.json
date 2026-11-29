@@ -1,0 +1,13 @@
+{
+  "order": 1,
+  "name": "Anna (placeholder)",
+  "role": {
+    "nl": "Bakker",
+    "en": "Baker"
+  },
+  "bio": {
+    "nl": "Bakt al tien jaar zuurdesem.",
+    "en": "Has been baking sourdough for ten years."
+  },
+  "photo": ""
+}

@@ -1,0 +1,5 @@
+# Cloudflare Pages config (used by `wrangler pages dev` locally and by Pages).
+name = "debroodbond"
+pages_build_output_dir = "out"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]

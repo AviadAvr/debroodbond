@@ -1,0 +1,16 @@
+{
+  "title": {
+    "nl": "Workshop zuurdesem",
+    "en": "Sourdough workshop"
+  },
+  "type": "workshop",
+  "start": "2026-12-12T13:00:00.000Z",
+  "end": "2026-12-12T16:00:00.000Z",
+  "location": "De Broodbond bakkerij",
+  "address": "Van der Werfstraat, Leiden",
+  "description": {
+    "nl": "Leer je eigen zuurdesemstarter maken en bak je eerste brood. Max. 8 deelnemers, inclusief starter om mee naar huis te nemen.",
+    "en": "Learn to make your own sourdough starter and bake your first loaf. Max. 8 participants, starter to take home included."
+  },
+  "link": ""
+}

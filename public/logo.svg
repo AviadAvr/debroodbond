@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Placeholder logo: a loaf with scoring -->
+  <ellipse cx="32" cy="36" rx="27" ry="19" fill="#c98a4b"/>
+  <ellipse cx="32" cy="33" rx="25" ry="16" fill="#d9a441"/>
+  <path d="M18 27c3 4 3 10 0 14M28 23c3 5 3 15 0 20M38 23c3 5 3 15 0 20M48 27c3 4 3 10 0 14" stroke="#8a4b22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>

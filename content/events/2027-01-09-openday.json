@@ -1,0 +1,16 @@
+{
+  "title": {
+    "nl": "Open bakdag",
+    "en": "Open bake day"
+  },
+  "type": "bakeday",
+  "start": "2027-01-09T09:00:00.000Z",
+  "end": "2027-01-09T13:00:00.000Z",
+  "location": "De Broodbond bakkerij",
+  "address": "Voorbeeldstraat 1, Leiden",
+  "description": {
+    "nl": "Kijk mee in de bakkerij, maak kennis met de bakkers en proef het brood.",
+    "en": "Look behind the scenes, meet the bakers and taste the bread."
+  },
+  "link": ""
+}

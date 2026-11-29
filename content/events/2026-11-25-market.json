@@ -1,0 +1,16 @@
+{
+  "title": {
+    "nl": "Zaterdagmarkt",
+    "en": "Saturday market"
+  },
+  "type": "market",
+  "start": "2026-11-25T08:00:00.000Z",
+  "end": "2026-11-25T12:00:00.000Z",
+  "location": "Botermarkt",
+  "address": "Botermarkt, Leiden",
+  "description": {
+    "nl": "Je vindt ons kraampje bij de Botermarkt met vers zuurdesem- en speltbrood.",
+    "en": "Find our stall at the Botermarkt with fresh sourdough and spelt bread."
+  },
+  "link": ""
+}

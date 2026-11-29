@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run dev:stripe` (wrangler pages dev).
+# Server-only secrets for Cloudflare Pages Functions. Never commit .dev.vars.
+# https://dashboard.stripe.com/test/apikeys
+STRIPE_SECRET_KEY=sk_test_...
