@@ -5,10 +5,15 @@
 // supported with `output: "export"`).
 const isDev = process.env.NODE_ENV !== "production";
 
+// GitHub Pages project sites are served from /<repo>/; set BASE_PATH for that build.
+const basePath = process.env.BASE_PATH || "";
+
 const nextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
 // `next dev` doesn't serve public/admin/index.html for "/admin" or "/admin/".

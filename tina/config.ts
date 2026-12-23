@@ -1,4 +1,5 @@
 import { defineConfig } from "tinacms";
+import { BlogDateField, blogFilename } from "./BlogDateField";
 
 const branch =
   process.env.GITHUB_BRANCH ||
@@ -26,6 +27,10 @@ const single = (router: string) => ({
   allowedActions: { create: false, delete: false },
 });
 const listing = (router: string) => ({ router: () => router });
+// Collections where each document has its own page, e.g. a blog post.
+const detail = (base: string) => ({
+  router: ({ document }: any) => `${base}${document._sys.filename}/`,
+});
 
 // Each page's text is one file in content/pages/ and one collection here.
 const pageCollection = (
@@ -92,11 +97,51 @@ export default defineConfig({
           fields: [bi("title", "Title"), biLong("text", "Text")],
         },
       ]),
-      pageCollection("aboutPage", "Page: About us", "about", "/en/about/", [
-        biLong("intro", "Intro"),
-        biLong("vision", "Vision"),
+
+      pageCollection("whoWeArePage", "Page: Who we are", "whoWeAre", "/en/who-we-are/", [
+        biLong("intro", "Intro (top of the page, optional)"),
+        biLong("teamIntro", "Our team – intro"),
+        biLong("productsIntro", "Our products – intro"),
+        {
+          type: "object",
+          name: "gallery",
+          label: "Our products – photos",
+          list: true,
+          ui: { itemProps: (i: any) => ({ label: i?.caption?.en || "Photo" }) },
+          fields: [{ type: "image", name: "image", label: "Photo" }, bi("caption", "Caption")],
+        },
+        biLong("missionIntro", "Mission & vision – intro"),
         biLong("mission", "Mission"),
+        biLong("vision", "Vision"),
+        biLong("ecosystemIntro", "Cooperative ecosystem – intro"),
+        {
+          type: "object",
+          name: "partners",
+          label: "Cooperative ecosystem – partners and networks",
+          list: true,
+          ui: { itemProps: (i: any) => ({ label: i?.name || "Partner" }) },
+          fields: [
+            { type: "string", name: "name", label: "Name" },
+            { type: "string", name: "url", label: "Website (optional)" },
+            biLong("description", "Description"),
+          ],
+        },
       ]),
+      pageCollection("getInvolvedPage", "Page: Get involved", "getInvolved", "/en/get-involved/", [
+        biLong("intro", "Intro (top of the page)"),
+        biLong("volunteerIntro", "Become a volunteer – intro"),
+        biLong("volunteerBody", "Become a volunteer – text (blank line = new paragraph)"),
+        biLong("vacanciesIntro", "Vacancies – intro (vacancies themselves: see the Vacancies collection)"),
+        biLong("subscriptionText", "Get a subscription – short text"),
+      ]),
+      pageCollection("knowledgeBankPage", "Page: Knowledge bank", "knowledgeBank", "/en/knowledge-bank/", [
+        biLong("intro", "Intro (top of the page)"),
+        biLong("recipesIntro", "Our recipes – intro"),
+        biLong("cooperationIntro", "Cooperative working – intro"),
+        biLong("projectsIntro", "Other interesting projects – intro"),
+        biLong("blogIntro", "Blog – intro"),
+      ]),
+
       pageCollection("eventsPage", "Page: Events", "events", "/en/events/", [
         biLong("intro", "Intro"),
         biLong("whereToBuyIntro", "Where to buy – intro"),
@@ -116,6 +161,7 @@ export default defineConfig({
       ]),
       pageCollection("contactPage", "Page: Contact", "contact", "/en/contact/", [
         biLong("intro", "Intro"),
+        biLong("newsletter", "Newsletter popup text"),
       ]),
       pageCollection("privacyPage", "Page: Privacy statement", "privacy", "/en/privacy/", [
         biLong("body", "Body (blank line = new paragraph)"),
@@ -141,7 +187,7 @@ export default defineConfig({
         label: "Members",
         path: "content/members",
         format: "json",
-        ui: listing("/en/about/"),
+        ui: listing("/en/who-we-are/"),
         fields: [
           { type: "number", name: "order", label: "Sort order" },
           { type: "string", name: "name", label: "Name", isTitle: true, required: true },
@@ -184,6 +230,95 @@ export default defineConfig({
           { type: "string", name: "address", label: "Address" },
           bi("when", "When (e.g. every Saturday 9–13h)"),
           { type: "string", name: "url", label: "Website (optional)" },
+        ],
+      },
+      {
+        name: "vacancies",
+        label: "Vacancies",
+        path: "content/vacancies",
+        format: "json",
+        ui: listing("/en/get-involved/"),
+        defaultItem: () => ({ open: true }),
+        fields: [
+          bi("title", "Job title", { required: true }),
+          { type: "boolean", name: "open", label: "Show on the website (untick when filled)" },
+          bi("hours", "Hours (e.g. 8 hours a week)"),
+          { type: "datetime", name: "deadline", label: "Apply before (optional)" },
+          biLong("description", "Description (blank line = new paragraph)"),
+        ],
+      },
+      {
+        name: "recipes",
+        label: "Recipes",
+        path: "content/recipes",
+        format: "json",
+        ui: detail("/en/knowledge-bank/recipes/"),
+        fields: [
+          bi("title", "Title", { required: true }),
+          { type: "image", name: "image", label: "Photo" },
+          biLong("summary", "Short description"),
+          biLong("ingredients", "Ingredients (one per line)"),
+          biLong("method", "Method (blank line = new step)"),
+        ],
+      },
+      {
+        name: "resources",
+        label: "Resources (cooperative working)",
+        path: "content/resources",
+        format: "json",
+        ui: listing("/en/knowledge-bank/"),
+        fields: [
+          bi("title", "Title", { required: true }),
+          {
+            type: "string",
+            name: "type",
+            label: "Type",
+            options: ["article", "book", "video", "tool", "website", "other"],
+          },
+          { type: "string", name: "url", label: "Link (optional)" },
+          biLong("description", "Description"),
+        ],
+      },
+      {
+        name: "projects",
+        label: "Other interesting projects",
+        path: "content/projects",
+        format: "json",
+        ui: listing("/en/knowledge-bank/"),
+        fields: [
+          { type: "string", name: "name", label: "Name", required: true },
+          { type: "string", name: "location", label: "Location" },
+          { type: "string", name: "url", label: "Website (optional)" },
+          { type: "image", name: "image", label: "Photo" },
+          biLong("description", "Description"),
+        ],
+      },
+      {
+        name: "blog",
+        label: "Blog posts",
+        path: "content/blog",
+        format: "json",
+        ui: {
+          ...detail("/en/knowledge-bank/blog/"),
+          filename: {
+            readonly: true,
+            slugify: blogFilename,
+            description: "Set automatically from the date: YYMMDD, or YYMMDD-2, -3, ... for more posts on the same day.",
+          },
+        },
+        fields: [
+          {
+            type: "string",
+            name: "date",
+            label: "Date",
+            required: true,
+            ui: { component: BlogDateField },
+          },
+          bi("title", "Title", { required: true }),
+          { type: "string", name: "author", label: "Author (optional)" },
+          { type: "image", name: "image", label: "Photo (optional)" },
+          biLong("summary", "Short summary (shown in the list)"),
+          biLong("body", "Text (blank line = new paragraph)"),
         ],
       },
     ],

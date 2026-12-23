@@ -111,8 +111,10 @@ to GitHub and the site redeploys in a minute or two.
 | Task | How |
 |------|-----|
 | Add an event (calendar and "Coming up") | Events → Create new. One entry feeds the calendar, the list and the popup. Past events leave "Coming up" automatically. |
-| Edit page texts (Dutch and English) | *Page: Home / About us / Events / Subscribe / Contact / Privacy*. Or open the page in the editor and click the text. |
+| Edit page texts (Dutch and English) | *Page: ...* (one per page, e.g. *Page: Who we are*; each section of a page has its own fields). Or open the page in the editor and click the text. |
 | Members, "where to buy" places | Members, Where to buy |
+| Vacancies, recipes, resources, other projects | The collection of that name → Create new. Type a file name yourself (e.g. `head-baker`). |
+| Blog post | Blog posts → Create new. The file name is filled in from the date automatically. |
 | Address, email, Instagram, map | Site settings (the address also places the Google Maps pin) |
 | Change a plan's text | Subscription plans |
 | **Change a price, or add/remove a plan** | Needs a **new price/product in Stripe** and a code change: replace the `price_...` ID in `PRICES` (`functions/api/create-checkout-session.js`), update the displayed price in the CMS, and update the Customer portal's allowed plans. Existing subscribers keep their old price. |

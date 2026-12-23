@@ -18,12 +18,15 @@ server of our own.
 | --- | --- |
 | `/` | Redirects to `/en/` (English is the default; the flag dropdown in the header switches to Dutch) |
 | `/nl/`, `/en/` | Landing page: hero, how it works, plans, upcoming events |
-| `/<lang>/about/` | Intro, vision & mission, members |
+| `/<lang>/who-we-are/` | Sections: our team, our products, mission & vision, cooperative ecosystem (old `/about/` redirects here) |
 | `/<lang>/events/` | Interactive month calendar (click an event to see details in a popup), upcoming list, where to buy |
 | `/<lang>/subscribe/` | The 3 monthly plans (5 / 10 / 15 loaves), "manage subscription", FAQ |
 | `/<lang>/subscribe/checkout/?plan=…` | Embedded Stripe payment form |
 | `/<lang>/subscribe/thanks/` | Stripe redirects here after a successful payment |
-| `/<lang>/contact/` | Contact form (Web3Forms) and a Google Maps map |
+| `/<lang>/get-involved/` | Sections: become a volunteer, vacancies, get a subscription (short text + link to `/subscribe/`) |
+| `/<lang>/knowledge-bank/` | Sections: recipes, cooperative working resources, other projects, blog (newest post + list of all posts) |
+| `/<lang>/knowledge-bank/recipes/<file>/`, `/<lang>/knowledge-bank/blog/<YYMMDD>/` | One page per recipe and per blog post |
+| `/<lang>/contact/` | Newsletter signup popup (provider not chosen yet), contact form (Web3Forms: name, email, phone, reason, message) and a Google Maps map |
 | `/<lang>/privacy/` | Privacy statement (placeholder, still needs review) |
 | `/admin/` | TinaCMS editor |
 
@@ -73,11 +76,16 @@ Visitor ──► Static site on Cloudflare Pages (/nl, /en)
 | Collection | Files | Notes |
 | --- | --- | --- |
 | Site settings | `content/settings/settings.json` | Name, email, address, map coordinates, Stripe portal link |
-| Page texts | `content/pages/*.json` | One file per page (`home`, `about`, `events`, `subscribe`, `contact`, `privacy`), each field in both `nl` and `en` |
+| Page texts | `content/pages/*.json` | One file per page (`home`, `whoWeAre`, `getInvolved`, `knowledgeBank`, `events`, `subscribe`, `contact`, `privacy`), each field in both `nl` and `en` |
 | Subscription plans | `content/plans/*.json` | Loaves, displayed price, text. The file name (slug) maps to a Stripe Price in the Pages Function. |
 | Members | `content/members/*.json` | Name, role, bio, photo |
 | Events | `content/events/*.json` | Title, type, start/end, location, description |
 | Where to buy | `content/outlets/*.json` | Shops and markets that sell the bread |
+| Vacancies | `content/vacancies/*.json` | Title, hours, deadline, description; untick "Show on the website" when filled |
+| Recipes | `content/recipes/*.json` | Title, photo, ingredients, method; each gets its own page |
+| Resources | `content/resources/*.json` | Cooperative working & decision making: title, type, link, description |
+| Other projects | `content/projects/*.json` | Name, location, website, photo, description |
+| Blog posts | `content/blog/*.json` | File name is set from the date (`YYMMDD`, then `YYMMDD-2`, ...) and can't be edited |
 
 Fixed interface text (buttons, form labels) is in `lib/ui.js`.
 

@@ -5,7 +5,7 @@ import Head from "next/head";
 // Visitors switch with the language dropdown in the header.
 export default function Root() {
   useEffect(() => {
-    window.location.replace("/en/");
+    window.location.replace(`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/en/`);
   }, []);
   return (
     <Head>

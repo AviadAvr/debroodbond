@@ -1,6 +1,7 @@
 import Layout from "../../components/Layout";
 import Text from "../../components/Text";
 import ContactForm from "../../components/ContactForm";
+import NewsletterSignup from "../../components/NewsletterSignup";
 import Map from "../../components/Map";
 import { ui } from "../../lib/ui";
 import { baseProps, getPage, langPaths } from "../../lib/content";
@@ -20,6 +21,10 @@ export default function Contact(props) {
           <Text className="lead" tina={tf(page.intro, lang)}>{page.intro?.[lang]}</Text>
         </div>
       </section>
+
+      <div className="container newsletter-bar">
+        <NewsletterSignup lang={lang} text={page.newsletter} />
+      </div>
 
       <section className="section container two-col">
         <ContactForm lang={lang} siteName={settings.siteName} />

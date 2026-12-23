@@ -20,7 +20,7 @@ if (!existsSync(PUBLIC) && existsSync(HIDDEN)) renameSync(HIDDEN, PUBLIC);
 rmSync("out", { recursive: true, force: true });
 rmSync(".next", { recursive: true, force: true });
 
-process.env.TINA_PUBLIC_BASE_PATH = "";
+process.env.TINA_PUBLIC_BASE_PATH = process.env.BASE_PATH || "";
 if (process.env.TINA_TOKEN) {
   run("tinacms build --skip-cloud-checks");
 } else {

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-23",
+  "title": {
+    "nl": "new post",
+    "en": "new post"
+  },
+  "author": "tempname",
+  "image": "/uploads/images.jpg",
+  "summary": {
+    "nl": "temp view",
+    "en": "temp view"
+  },
+  "body": {
+    "nl": "temp text",
+    "en": "temp text"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "title": {
+    "nl": "Bakker (placeholder)",
+    "en": "Baker (placeholder)"
+  },
+  "open": true,
+  "hours": {
+    "nl": "16 uur per week",
+    "en": "16 hours a week"
+  },
+  "deadline": "2027-02-01T00:00:00.000Z",
+  "description": {
+    "nl": "Voorbeeldvacature.",
+    "en": "Sample vacancy."
+  }
+}

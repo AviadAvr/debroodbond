@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-23",
+  "title": {
+    "nl": "Welkom op onze blog (placeholder)",
+    "en": "Welcome to our blog (placeholder)"
+  },
+  "author": "",
+  "image": "",
+  "summary": {
+    "nl": "Ons eerste bericht.",
+    "en": "Our first post."
+  },
+  "body": {
+    "nl": "Hier delen we nieuws uit de bakkerij.",
+    "en": "This is where we share news from the bakery."
+  }
+}

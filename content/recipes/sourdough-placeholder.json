@@ -1,0 +1,19 @@
+{
+  "title": {
+    "nl": "Zuurdesembrood (placeholder)",
+    "en": "Sourdough loaf (placeholder)"
+  },
+  "image": "/uploads/Easy-Sourdough-Bread-1.jpg",
+  "summary": {
+    "nl": "Ons basisbrood.",
+    "en": "Our everyday loaf."
+  },
+  "ingredients": {
+    "nl": "500 g bloem\n350 g water\n100 g zuurdesem\n10 g zout",
+    "en": "500 g flour\n350 g water\n100 g sourdough starter\n10 g salt"
+  },
+  "method": {
+    "nl": "Meng alles en laat rijzen.\n\nVorm het deeg en bak 40 minuten op 230 °C.",
+    "en": "Mix everything and let it rise.\n\nShape the dough and bake for 40 minutes at 230 °C."
+  }
+}
